@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Листа на Рецепти</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Навигација -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🥗 NutriTrack</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="recipes-list.html">Рецепти</a>
+                <a class="nav-link" href="add-recipe.html">Додај Рецепт</a>
+                <a class="nav-link" href="login.html">Одјава</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Дел за пребарување и филтрирање -->
+        <div class="card shadow-sm p-3 mb-4">
+            <h5 class="mb-3">🔍 Пребарување и Филтрирање</h5>
+            <form class="row g-3">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Пребарај по име на рецепт (на пр. Салата)...">
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select">
+                        <option selected>Сите категории</option>
+                        <option value="1">Вегетаријанско</option>
+                        <option value="2">Протеинско / Финес</option>
+                        <option value="3">Нискокалорично</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-success w-100">Пребарај</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Листа на Рецепти (Картички) -->
+        <h4 class="mb-3">Рецепти (3)</h4>
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+            
+            <!-- Карточка 1 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" class="card-img-top" alt="Цезар Салата">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Нискокалорично</span>
+                        <h5 class="card-title">Протеинска Цезар Салата</h5>
+                        <p class="card-text text-muted">Вкусна и лесна салата со пилешки гради, маслиново масло и свеж зеленчук.</p>
+                        <p class="fw-bold text-success mb-1">🔥 350 kcal | 💪 30g Протеини</p>
+                        <small class="text-muted">🌐 Податоци од Spoonacular API</small>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <a href="recipe-details.html" class="btn btn-sm btn-outline-success">Види детали</a>
+                        <div>
+                            <a href="add-recipe.html" class="btn btn-sm btn-outline-primary">Уреди</a>
+                            <button class="btn btn-sm btn-outline-danger">Избриши</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" class="card-img-top" alt="Веганска Чинија">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">Вегетаријанско</span>
+                        <h5 class="card-title">Авокадо & Киноа Чинија</h5>
+                        <p class="card-text text-muted">Совршен ручек полн со здрави масти, авокадо, киноа и наут.</p>
+                        <p class="fw-bold text-success mb-1">🔥 420 kcal | 💪 15g Протеини</p>
+                        <small class="text-muted">🌐 Податоци од Spoonacular API</small>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <a href="recipe-details.html" class="btn btn-sm btn-outline-success">Види детали</a>
+                        <div>
+                            <a href="add-recipe.html" class="btn btn-sm btn-outline-primary">Уреди</a>
+                            <button class="btn btn-sm btn-outline-danger">Избриши</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400" class="card-img-top" alt="Лосос">
+                    <div class="card-body">
+                        <span class="badge bg-info text-dark mb-2">Протеинско</span>
+                        <h5 class="card-title">Печен Лосос со Зеленчук</h5>
+                        <p class="card-text text-muted">Печен лосос на скара со брокули, моркови и лимон.</p>
+                        <p class="fw-bold text-success mb-1">🔥 510 kcal | 💪 40g Протеини</p>
+                        <small class="text-muted">🌐 Податоци од Spoonacular API</small>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <a href="recipe-details.html" class="btn btn-sm btn-outline-success">Види детали</a>
+                        <div>
+                            <a href="add-recipe.html" class="btn btn-sm btn-outline-primary">Уреди</a>
+                            <button class="btn btn-sm btn-outline-danger">Избриши</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/bootstrap.bundle.min.js"></script>
+</body>
+</html>
