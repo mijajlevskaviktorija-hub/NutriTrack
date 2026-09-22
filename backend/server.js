@@ -14,6 +14,10 @@ app.get('/', (req, res) => {
     res.send('NutriTrack REST API работи успешно!');
 });
 
+// Регистрирање на рутите
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/recipes', require('./routes/recipes'));
+
 // Конекција со MongoDB и стартување на серверот
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/nutritrack';
