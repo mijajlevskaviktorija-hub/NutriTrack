@@ -70,7 +70,7 @@ function Navbar({ user, setUser }) {
           {/* САМО АДМИНОТ го гледа ова копче за Корисници */}
           {user && user.role === 'admin' && (
             <Link to="/admin" style={{ color: '#ffeb3b', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px' }}>
-              👑 Корисници (Админ)
+               Корисници (Админ)
             </Link>
           )}
         </nav>
