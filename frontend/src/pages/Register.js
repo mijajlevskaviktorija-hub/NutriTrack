@@ -1,32 +1,45 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { registerUser } from '../services/apiService';
 
-function Register({ users, setUsers, setUser }) {
+function Register({ setUser }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
 
-    if (!name || !email || !password) {
-      alert('Ве молиме пополнете ги сите полиња!');
+    const nameRegex = /^[a-zA-Zа-шА-ШѓЃѕЅјЈљЉњЊќЌџЏ\s]{2,50}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameRegex.test(name.trim())) {
+      alert('Името треба да содржи само букви (минимум 2 карактери)!');
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      alert('Внесете валидна е-пошта!');
+      return;
+    }
+    if (password.length < 3) {
+      alert('Лозинката мора да има најмалку 3 карактери!');
       return;
     }
 
-    const newUser = {
-      id: Date.now(),
-      name: name,
-      email: email,
-      password: password,
-      role: 'user'
-    };
-
-    setUsers([...users, newUser]);
-    setUser(newUser);
-    alert('Успешна регистрација!');
-    navigate('/');
+    setLoading(true);
+    try {
+      const data = await registerUser({ name: name.trim(), email, password });
+      localStorage.setItem('nutriToken', data.token);
+      setUser(data.user);
+      alert('Успешна регистрација!');
+      navigate('/');
+    } catch (error) {
+      alert(error.response?.data?.message || 'Грешка при регистрација!');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -36,10 +49,10 @@ function Register({ users, setUsers, setUser }) {
       <form onSubmit={handleRegister}>
         <div style={{ marginBottom: '15px' }}>
           <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: 'bold' }}>Име и Презиме</label>
-          <input 
-            type="text" 
-            value={name} 
-            onChange={(e) => setName(e.target.value)} 
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             required
             style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc', boxSizing: 'border-box' }}
           />
@@ -47,10 +60,10 @@ function Register({ users, setUsers, setUser }) {
 
         <div style={{ marginBottom: '15px' }}>
           <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: 'bold' }}>Е-пошта</label>
-          <input 
-            type="email" 
-            value={email} 
-            onChange={(e) => setEmail(e.target.value)} 
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
             style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc', boxSizing: 'border-box' }}
           />
@@ -58,17 +71,21 @@ function Register({ users, setUsers, setUser }) {
 
         <div style={{ marginBottom: '20px' }}>
           <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: 'bold' }}>Лозинка</label>
-          <input 
-            type="password" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             required
             style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc', boxSizing: 'border-box' }}
           />
         </div>
 
-        <button type="submit" style={{ width: '100%', padding: '12px', background: '#2e7d32', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer' }}>
-          Регистрирај се
+        <button
+          type="submit"
+          disabled={loading}
+          style={{ width: '100%', padding: '12px', background: '#2e7d32', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer' }}
+        >
+          {loading ? 'Се регистрира...' : 'Регистрирај се'}
         </button>
       </form>
 
