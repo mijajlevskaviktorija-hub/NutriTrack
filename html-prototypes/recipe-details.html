@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Детали за Рецепт</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="recipes-list.html">NutriTrack & Recipes</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="recipes-list.html">Рецепти</a>
+                <a class="nav-link" href="add-recipe.html">Додај Рецепт</a>
+                <a class="nav-link" href="external-nutrition.html">Надворешен API</a>
+                <a class="nav-link" href="login.html">Најава</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Секција за Пребарување -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Пребарување и филтрирање</h5>
+                <form class="row g-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Пребарај рецепт по наслов...">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>Сите категории</option>
+                            <option>Здрава храна</option>
+                            <option>Протеински</option>
+                            <option>Вегански</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary w-100">Пребарај</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Детален преглед и Форма за уредување -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h3 class="m-0">Протеинска Овесна Каша</h3>
+                <div>
+                    <button class="btn btn-warning btn-sm" onclick="toggleEdit()">Уреди (Edit)</button>
+                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">Избриши</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <p><strong>Категорија:</strong> Здрава храна</p>
+                <p><strong>Време на подготовка:</strong> 10 минути</p>
+                <p><strong>Калории:</strong> 320 kcal</p>
+                <hr>
+                <h5>Состојки:</h5>
+                <ul>
+                    <li>Овесни снегулки (50g)</li>
+                    <li>Протеин од сурутка (30g)</li>
+                    <li>Бадемово млеко (200ml)</li>
+                </ul>
+                <h5>Инструкции:</h5>
+                <p>Сварете ги овесните снегулки во млекото, тргнете ги од оган и додадете го протеинот. Добро промешајте.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Popup за Бришење -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Потврда за бришење</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Дали сте сигурни дека сакате да го избришете рецептот <strong>"Протеинска Овесна Каша"</strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" class="btn btn-danger">Избриши засекогаш</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleEdit() {
+            alert('Оваа функционалност ја отвора формата за уредување на избраниот рецепт.');
+        }
+    </script>
+</body>
+</html>
