@@ -184,9 +184,8 @@ const seedDatabase = async () => {
 
   await MealPlan.create({
     user: anaUser._id,
-    date: new Date(),
-    recipes: [createdRecipes[0]._id, createdRecipes[2]._id],
-    totalCalories: 670
+    weekStartDate: new Date(),
+    recipes: [createdRecipes[0]._id, createdRecipes[2]._id]
   });
 
   await Review.create({
