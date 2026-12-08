@@ -34,7 +34,8 @@ router.get('/', async (req, res) => {
  */
 router.post('/', verifyToken, async (req, res) => {
   try {
-    const { title, ingredients, instructions, prepTime, calories, category, image } = req.body;
+    const { title, ingredients, instructions, description, prepTime, calories, category, image } = req.body;
+    const currentUserId = req.user.userId || req.user.id || req.user._id;
 
     const ingredientsArray = Array.isArray(ingredients)
       ? ingredients
@@ -43,18 +44,19 @@ router.post('/', verifyToken, async (req, res) => {
     const newRecipe = new Recipe({
       title,
       ingredients: ingredientsArray,
-      instructions,
+      instructions: instructions || description,
       prepTime: Number(prepTime) || 15,
       calories: Number(calories),
       category,
       image: image || '🥗',
-      author: req.user.userId
+      author: currentUserId
     });
 
     const savedRecipe = await newRecipe.save();
     const populated = await savedRecipe.populate('author', 'name email role');
     res.status(201).json(populated);
   } catch (error) {
+    console.error('Грешка при POST /api/recipes:', error.message);
     res.status(400).json({ message: 'Грешка при креирање рецепт', error: error.message });
   }
 });
@@ -76,20 +78,21 @@ router.put('/:id', verifyToken, async (req, res) => {
       return res.status(404).json({ message: 'Рецептот не е пронајден.' });
     }
 
-    const isOwner = String(recipe.author) === String(req.user.userId);
+    const currentUserId = req.user.userId || req.user.id || req.user._id;
+    const isOwner = String(recipe.author) === String(currentUserId);
     const isAdmin = req.user.role === 'admin';
     if (!isOwner && !isAdmin) {
       return res.status(403).json({ message: 'Немате дозвола да го уредите овој рецепт.' });
     }
 
-    const { title, ingredients, instructions, calories, category, image } = req.body;
+    const { title, ingredients, instructions, description, calories, category, image } = req.body;
     const ingredientsArray = Array.isArray(ingredients)
       ? ingredients
       : String(ingredients).split(',').map((i) => i.trim()).filter(Boolean);
 
     recipe.title = title || recipe.title;
     recipe.ingredients = ingredientsArray.length ? ingredientsArray : recipe.ingredients;
-    recipe.instructions = instructions || recipe.instructions;
+    recipe.instructions = instructions || description || recipe.instructions;
     recipe.calories = calories !== undefined ? Number(calories) : recipe.calories;
     recipe.category = category || recipe.category;
     recipe.image = image !== undefined ? image : recipe.image;
@@ -119,7 +122,8 @@ router.delete('/:id', verifyToken, async (req, res) => {
       return res.status(404).json({ message: 'Рецептот не е пронајден.' });
     }
 
-    const isOwner = String(recipe.author) === String(req.user.userId);
+    const currentUserId = req.user.userId || req.user.id || req.user._id;
+    const isOwner = String(recipe.author) === String(currentUserId);
     const isAdmin = req.user.role === 'admin';
     if (!isOwner && !isAdmin) {
       return res.status(403).json({ message: 'Немате дозвола да го избришете овој рецепт.' });

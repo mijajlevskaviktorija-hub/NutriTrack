@@ -227,6 +227,17 @@ function App() {
     localStorage.setItem('nutriDeletedRecipes', JSON.stringify(deletedRecipes));
   }, [deletedRecipes]);
 
+  // Функција за додавање нов рецепт
+  const handleAddRecipe = (newRecipeData) => {
+    const newRecipe = {
+      id: Date.now(),
+      ...newRecipeData,
+      addedBy: user ? user.name : 'Корисник',
+      userId: user ? user.id : null
+    };
+    setRecipes([newRecipe, ...recipes]);
+  };
+
   // Функција за бришење (го префрла рецептот во deletedRecipes)
   const handleDeleteRecipe = (id) => {
     const recipeToDelete = recipes.find(r => r.id === id);
@@ -290,7 +301,7 @@ function App() {
             />
           } 
         />
-        <Route path="/add-recipe" element={<AddRecipe recipes={recipes} setRecipes={setRecipes} user={user} />} />
+        <Route path="/add-recipe" element={<AddRecipe onAddRecipe={handleAddRecipe} user={user} />} />
       </Routes>
     </BrowserRouter>
   );
